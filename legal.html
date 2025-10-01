@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disclaimer & Terms — Hive Mine</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-green:#0B3D2E;
+      --gold:#B9A25A;
+      --gold-hover:#C7B679;
+      --graphite:#1A1A1A;
+      --light-contrast:#EDEBE6;
+      --border-dark:rgba(255,255,255,0.14);
+      --border-light:rgba(0,0,0,0.1);
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', Helvetica, Arial, sans-serif;
+      background-color: #121212;
+      color: #F2F2F2;
+      line-height: 1.6;
+      transition: background-color .4s ease, color .4s ease;
+    }
+    /* Top bar with brand + theme toggle */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 1rem; background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .brand { font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #F2F2F2; }
+    .theme-toggle { background: transparent; border: 1px solid #666; color: #999; border-radius: 6px; width: 40px; height: 36px; font-size: .95rem; line-height: 34px; text-align: center; cursor: pointer; opacity: .85; transition: all .2s ease; }
+    .theme-toggle:hover { opacity: 1; border-color: var(--gold); color: var(--gold); }
+
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem 1rem;
+    }
+    h1, h2, h3 {
+      color: var(--gold);
+      text-align: center;
+      margin-top: 0;
+    }
+    p { margin-bottom: 1.2rem; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-hover); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+      background-color: var(--graphite);
+      color: #bfbfbf;
+    }
+    footer a { color: var(--gold); }
+
+    /* Light mode */
+    body.light-mode { background-color: #ffffff; color: #323232; }
+    body.light-mode .topbar { background: rgba(255,255,255,0.9); border-bottom: 1px solid var(--border-light); }
+    body.light-mode .brand { color: var(--brand-green); }
+    body.light-mode h1, body.light-mode h2, body.light-mode h3 { color: var(--brand-green); }
+    body.light-mode p, body.light-mode li { color: #323232; }
+    body.light-mode footer { background-color: #f9f9f9; color: #555; }
+    body.light-mode .theme-toggle { border-color: #999; color: #999; }
+    body.light-mode .theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">HIVE MINE</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme">◐</button>
+  </div>
+
+  <div class="content">
+    <h1>Disclaimer & Terms</h1>
+    <p><strong>Last Updated:</strong> September 2025</p>
+
+    <p>Hive Mine operates as an independent consulting and mining advisory firm. All information provided on this website is for informational purposes only and does not constitute financial, investment, legal, or tax advice.</p>
+
+    <p>While Hive Mine takes reasonable steps to ensure that information shared is accurate and up to date, we make no representations or warranties regarding completeness, reliability, or accuracy. Any reliance you place on such information is strictly at your own risk.</p>
+
+    <h2>Non-Custodial Model</h2>
+    <p>Hive Mine does not hold, manage, or control client funds, crypto wallets, or mining rewards. Clients retain full control of their own digital assets and are responsible for all custody, security, and private key management.</p>
+
+    <h2>Risk Disclosure</h2>
+    <p>Mining and digital asset investments carry inherent risks, including but not limited to hardware failure, network changes, regulatory shifts, or market volatility. Past performance is not indicative of future results.</p>
+
+    <h2>Limitation of Liability</h2>
+    <p>Hive Mine and its representatives will not be liable for any losses or damages, whether direct or indirect, arising from your use of our website, services, or information.</p>
+
+    <h2>Jurisdiction</h2>
+    <p>These terms are governed by the laws of the State of Texas, United States of America. By using this website, you agree that any disputes shall be resolved exclusively under Texas jurisdiction.</p>
+
+    <p>By engaging with Hive Mine or browsing this website, you acknowledge that you have read, understood, and agreed to the above terms and disclaimers.</p>
+
+    <p><a href="index.html">← Back to Home</a></p>
+  </div>
+
+  <footer>
+    © 2025 Hive Mine. All rights reserved. | <a href="index.html">Home</a> | Texas, USA
+  </footer>
+
+  <script>
+    (function(){
+      const toggle = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('theme');
+      if(saved === 'light'){ document.body.classList.add('light-mode'); toggle.textContent = '◑'; }
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        toggle.textContent = isLight ? '◑' : '◐';
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      });
+    })();
+  </script>
+</body>
+</html>
